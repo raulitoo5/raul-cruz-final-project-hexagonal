@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Data;
 import org.example.raulcruzfinalprojecthexagonal.product.domain.Product;
 import org.example.raulcruzfinalprojecthexagonal.user.domain.User;
+import org.example.raulcruzfinalprojecthexagonal.utils.Status;
 
 import java.util.List;
 
@@ -23,5 +24,6 @@ public class Order {
 
     private Status status;
 
+    @ManyToMany(mappedBy = "orders")
     private List<Product> products;
 }

@@ -5,6 +5,7 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 import lombok.Data;
 import org.example.raulcruzfinalprojecthexagonal.utils.Messages;
+import org.example.raulcruzfinalprojecthexagonal.utils.Status;
 
 @Data
 public class CreateProductDto {

@@ -8,9 +8,12 @@ import org.example.raulcruzfinalprojecthexagonal.country.infraestructure.control
 import org.example.raulcruzfinalprojecthexagonal.country.infraestructure.repository.CountryRepository;
 import org.example.raulcruzfinalprojecthexagonal.exception.exceptions.EntityNotFound;
 import org.example.raulcruzfinalprojecthexagonal.utils.Messages;
+import org.example.raulcruzfinalprojecthexagonal.utils.mapper.GlobalMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class CountryServiceImpl implements CountryService {
@@ -33,7 +36,7 @@ public class CountryServiceImpl implements CountryService {
     public SimpleCountryOutputDto modifyCountry(UpdateCountryDto updateCountryDto, String id) throws EntityNotFound {
 
         Country country = countryRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFound(Messages.));
+                .orElseThrow(() -> new EntityNotFound(Messages.COUNTRY_NOT_FOUND));
 
         globalMapper.updateCountry(country, updateCountryDto);
 

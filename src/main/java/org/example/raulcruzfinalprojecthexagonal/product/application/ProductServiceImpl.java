@@ -8,6 +8,7 @@ import org.example.raulcruzfinalprojecthexagonal.product.infraestructure.control
 import org.example.raulcruzfinalprojecthexagonal.product.infraestructure.controller.dto.output.SimpleProductOutputDto;
 import org.example.raulcruzfinalprojecthexagonal.product.infraestructure.repository.ProductRepositoryJpa;
 import org.example.raulcruzfinalprojecthexagonal.utils.Messages;
+import org.example.raulcruzfinalprojecthexagonal.utils.mapper.GlobalMapper;
 import org.example.raulcruzfinalprojecthexagonal.utils.validator.Validator;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;

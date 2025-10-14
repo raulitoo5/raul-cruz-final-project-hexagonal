@@ -7,7 +7,6 @@ import org.example.raulcruzfinalprojecthexagonal.exception.exceptions.InvalidPas
 import org.example.raulcruzfinalprojecthexagonal.exception.exceptions.UserNotFoundException;
 import org.example.raulcruzfinalprojecthexagonal.user.domain.User;
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.input.CreateUserDto;
-import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.dto.input.UpdateUserD;
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.input.UpdateUserDto;
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.output.FullUserOutputDto;
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.output.SimpleUserOutputDto;

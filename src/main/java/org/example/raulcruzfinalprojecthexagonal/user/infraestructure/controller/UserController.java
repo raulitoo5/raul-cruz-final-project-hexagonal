@@ -1,5 +1,6 @@
 package org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller;
 
+import jakarta.validation.Valid;
 import org.example.raulcruzfinalprojecthexagonal.user.application.UserServiceImpl;
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.input.CreateUserDto;
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.input.UpdateUserDto;

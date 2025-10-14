@@ -1,5 +1,7 @@
 package org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.output;
 
+import org.example.raulcruzfinalprojecthexagonal.country.domain.Country;
+
 import java.util.Date;
 
 public class FullUserOutputDto {
@@ -8,6 +10,6 @@ public class FullUserOutputDto {
     private String password;
     private boolean isActive;
     private Date createdAt;
-    private Country country;
+    private String countryCode;
 }
 
