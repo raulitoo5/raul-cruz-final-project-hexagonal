@@ -11,6 +11,8 @@ import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.dto.input.
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.input.UpdateUserDto;
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.output.FullUserOutputDto;
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.output.SimpleUserOutputDto;
+import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.repository.UserRepositoryJpa;
+import org.example.raulcruzfinalprojecthexagonal.utils.Messages;
 import org.example.raulcruzfinalprojecthexagonal.utils.mapper.GlobalMapper;
 import org.example.raulcruzfinalprojecthexagonal.utils.validator.Validator;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,7 +28,7 @@ public class UserServiceImpl implements UserService{
     @Autowired
     private GlobalMapper globalMapper;
     @Autowired
-    private UserRepository userRepository;
+    private UserRepositoryJpa userRepository;
 
     @Override
     @Transactional
