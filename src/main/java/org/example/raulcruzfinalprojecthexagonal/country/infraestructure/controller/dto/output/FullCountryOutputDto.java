@@ -1,7 +1,7 @@
 package org.example.raulcruzfinalprojecthexagonal.country.infraestructure.controller.dto.output;
 
 import lombok.Data;
-import org.example.raulcruzfinalprojecthexagonal.user.domain.User;
+import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.output.SimpleUserOutputDto;
 
 import java.util.List;
 
@@ -9,6 +9,6 @@ import java.util.List;
 public class FullCountryOutputDto {
     private String code;
     private String name;
-    List<User> user;
+    List<SimpleUserOutputDto> users;
 }
 

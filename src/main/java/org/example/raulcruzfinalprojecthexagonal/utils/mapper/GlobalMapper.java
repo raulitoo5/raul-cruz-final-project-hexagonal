@@ -23,13 +23,14 @@ import org.mapstruct.*;
 
 @Mapper(componentModel="spring")
 public interface GlobalMapper {
-
     // USER
-
     SimpleUserOutputDto userToSimpleUserOutputDto(User user);
+
+    @Mapping(source = "country.code", target = "countryCode") // <--- ¡Añade esta línea!
     FullUserOutputDto userToFullUserOutputDto(User user);
 
     User createUserDtoToUser(CreateUserDto createUserDto);
+    User fullUserOutputDtoToUser(FullUserOutputDto fullUserOutputDto);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
     void updateUser(User user, @MappingTarget UpdateUserDto updateUserDto);
@@ -38,10 +39,12 @@ public interface GlobalMapper {
     Country createCountryDtoToCountry(CreateCountryDto createCountryDto);
 
     SimpleCountryOutputDto countryToSimpleCountryOutputDto(Country country);
+
+    @Mapping(target = "users", source = "users")
     FullCountryOutputDto countryToFullCountryOutputDto(Country country);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    void updateCountry(Country country, @MappingTarget UpdateCountryDto updateCountryDto);
+    void updateCountry(UpdateCountryDto updateCountryDto, @MappingTarget Country country);
 
     // ORDER
     Order createOrderDtoToOrder(CreateOrderDto createOrderDto);

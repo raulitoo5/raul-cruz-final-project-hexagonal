@@ -10,9 +10,9 @@ import java.util.List;
 
 public interface CountryService {
     CreateCountryDto save(CreateCountryDto createCountryDto);
-    SimpleCountryOutputDto modifyCountry(UpdateCountryDto updateCountryDto, String id) throws EntityNotFound;
+    FullCountryOutputDto modifyCountry(UpdateCountryDto updateCountryDto, String id) throws EntityNotFound;
     FullCountryOutputDto findByCode(String id) throws EntityNotFound;
     List<SimpleCountryOutputDto> findAll();
-    boolean deleteByCode(String code);
+    void deleteByCode(String code);
 }
 

@@ -3,6 +3,7 @@ package org.example.raulcruzfinalprojecthexagonal.product.domain;
 import jakarta.persistence.*;
 import lombok.Data;
 import org.example.raulcruzfinalprojecthexagonal.order.domain.Order;
+import org.example.raulcruzfinalprojecthexagonal.orderProduct.domain.OrderProduct;
 import org.example.raulcruzfinalprojecthexagonal.utils.Status;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -28,12 +29,7 @@ public class Product {
     @CreationTimestamp
     private Date createdAt;
 
-    @ManyToMany
-    @JoinTable(
-            name = "order_product",
-            joinColumns = @JoinColumn(name = "product_id"),
-            inverseJoinColumns = @JoinColumn(name = "order_id")
-    )
-    private List<Order> orders;
+    @OneToMany(mappedBy = "product")
+    private List<OrderProduct> orderProducts;
 }
 

@@ -14,4 +14,5 @@ public interface UserService {
     List<SimpleUserOutputDto> findAll();
     SimpleUserOutputDto modifyUser(UpdateUserDto updateUserD, Long id);
     boolean deleteById(Long id) throws IllegalArgumentException;
+    FullUserOutputDto assignCountry(Long userId, String  countryCode) throws EntityNotFound, IllegalArgumentException;
 }
