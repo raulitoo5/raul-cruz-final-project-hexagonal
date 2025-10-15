@@ -3,6 +3,7 @@ package org.example.raulcruzfinalprojecthexagonal.country.infraestructure.contro
 import jakarta.validation.Valid;
 import org.example.raulcruzfinalprojecthexagonal.country.application.CountryServiceImpl;
 import org.example.raulcruzfinalprojecthexagonal.country.infraestructure.controller.dto.input.CreateCountryDto;
+import org.example.raulcruzfinalprojecthexagonal.country.infraestructure.controller.dto.input.UpdateCountryDto;
 import org.example.raulcruzfinalprojecthexagonal.country.infraestructure.controller.dto.output.FullCountryOutputDto;
 import org.example.raulcruzfinalprojecthexagonal.country.infraestructure.controller.dto.output.SimpleCountryOutputDto;
 import org.example.raulcruzfinalprojecthexagonal.utils.Constans;
@@ -35,8 +36,14 @@ public class CountryController {
     }
 
     @PatchMapping(Constans.UPDATE_COUNTRY_URL)
-    public ResponseEntity<SimpleCountryOutputDto> modifyCountry(@Valid @RequestBody UpdateCountryDto updateCountryDto, String id){
-        return ResponseEntity.status(HttpStatus.OK).body(countryService.modifyCountry(updateCountryDto, id));
+    public ResponseEntity<FullCountryOutputDto> modifyCountry(@Valid @RequestBody UpdateCountryDto updateCountryDto, String code){
+        return ResponseEntity.status(HttpStatus.OK).body(countryService.modifyCountry(updateCountryDto, code));
+    }
+
+    @DeleteMapping(Constans.DELETE_COUNTRY_BY_ID)
+    public ResponseEntity<Void> deleteById (@PathVariable String code){
+        countryService.deleteByCode(code);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
     }
 }
 

@@ -1,17 +1,19 @@
 package org.example.raulcruzfinalprojecthexagonal.user.application;
 
+import io.swagger.v3.oas.annotations.Operation;
 import lombok.extern.slf4j.Slf4j;
+import org.example.raulcruzfinalprojecthexagonal.country.domain.Country;
+import org.example.raulcruzfinalprojecthexagonal.country.infraestructure.repository.CountryRepository;
 import org.example.raulcruzfinalprojecthexagonal.exception.exceptions.EntityNotFound;
 import org.example.raulcruzfinalprojecthexagonal.exception.exceptions.InvalidFullnameException;
 import org.example.raulcruzfinalprojecthexagonal.exception.exceptions.InvalidPasswordException;
 import org.example.raulcruzfinalprojecthexagonal.exception.exceptions.UserNotFoundException;
 import org.example.raulcruzfinalprojecthexagonal.user.domain.User;
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.input.CreateUserDto;
-import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.dto.input.UpdateUserD;
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.input.UpdateUserDto;
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.output.FullUserOutputDto;
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.output.SimpleUserOutputDto;
-import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.repository.UserRepositoryJpa;
+import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.repository.UserRepository;
 import org.example.raulcruzfinalprojecthexagonal.utils.Messages;
 import org.example.raulcruzfinalprojecthexagonal.utils.mapper.GlobalMapper;
 import org.example.raulcruzfinalprojecthexagonal.utils.validator.Validator;
@@ -28,7 +30,9 @@ public class UserServiceImpl implements UserService{
     @Autowired
     private GlobalMapper globalMapper;
     @Autowired
-    private UserRepositoryJpa userRepository;
+    private UserRepository userRepository;
+    @Autowired
+    private CountryRepository  countryRepository;
 
     @Override
     @Transactional
@@ -67,6 +71,7 @@ public class UserServiceImpl implements UserService{
         User user = userRepository.findById(id)
                 .orElseThrow(() -> new EntityNotFound(Messages.USER_NOT_FOUND));
 
+        FullUserOutputDto userF = globalMapper.userToFullUserOutputDto(user);
         return globalMapper.userToFullUserOutputDto(user);
     }
 
@@ -93,7 +98,36 @@ public class UserServiceImpl implements UserService{
             throw new UserNotFoundException(Messages.USER_NOT_FOUND);
         }
 
+        User user = userRepository.findById(id)
+                .orElseThrow(() -> new UserNotFoundException(Messages.USER_NOT_FOUND));
+
+        user.setCountry(null);
+
         userRepository.deleteById(id);
         return true;
+    }
+
+    @Operation(
+            summary = "Assigns a country to a user",
+            description = "This method assigns a country with this user and this user to this country"
+    )
+
+    @Override
+    @Transactional
+    public FullUserOutputDto assignCountry(Long userId, String countryCode) throws EntityNotFound, IllegalArgumentException {
+
+        Country country = countryRepository.findById(countryCode)
+                .orElseThrow(() -> new EntityNotFound(Messages.COUNTRY_NOT_FOUND));
+
+        User user =  userRepository.findById(userId)
+                .orElseThrow(() -> new UserNotFoundException(Messages.USER_NOT_FOUND));
+
+        user.setCountry(country);
+
+        List<User> users = country.getUsers();
+        users.add(user);
+        country.setUsers(users);
+
+        return globalMapper.userToFullUserOutputDto(user);
     }
 }

@@ -7,10 +7,15 @@ import org.example.raulcruzfinalprojecthexagonal.country.infraestructure.control
 import org.example.raulcruzfinalprojecthexagonal.country.infraestructure.controller.dto.output.SimpleCountryOutputDto;
 import org.example.raulcruzfinalprojecthexagonal.country.infraestructure.repository.CountryRepository;
 import org.example.raulcruzfinalprojecthexagonal.exception.exceptions.EntityNotFound;
+import org.example.raulcruzfinalprojecthexagonal.user.application.UserServiceImpl;
+import org.example.raulcruzfinalprojecthexagonal.user.domain.User;
 import org.example.raulcruzfinalprojecthexagonal.utils.Messages;
+import org.example.raulcruzfinalprojecthexagonal.utils.mapper.GlobalMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
 
 @Service
 public class CountryServiceImpl implements CountryService {
@@ -30,14 +35,14 @@ public class CountryServiceImpl implements CountryService {
 
     @Override
     @Transactional
-    public SimpleCountryOutputDto modifyCountry(UpdateCountryDto updateCountryDto, String id) throws EntityNotFound {
+    public FullCountryOutputDto modifyCountry (UpdateCountryDto updateCountryDto, String code) throws EntityNotFound {
 
-        Country country = countryRepository.findById(id)
-                .orElseThrow(() -> new EntityNotFound(Messages.));
+        Country country = countryRepository.findById(code)
+                .orElseThrow(() -> new EntityNotFound(Messages.COUNTRY_NOT_FOUND));
 
-        globalMapper.updateCountry(country, updateCountryDto);
+        globalMapper.updateCountry(updateCountryDto, country);
 
-        return globalMapper.countryToSimpleCountryOutputDto(country);
+        return globalMapper.countryToFullCountryOutputDto(country);
     }
 
     @Override
@@ -56,13 +61,18 @@ public class CountryServiceImpl implements CountryService {
     }
 
     @Override
-    public boolean deleteByCode(String code) {
-        if(!countryRepository.existsById(code)){
-            throw new EntityNotFound(Messages.COUNTRY_NOT_FOUND);
-        }
+    public void deleteByCode(String code) {
+
+        Country country = countryRepository.findById(code)
+                .orElseThrow(() -> new EntityNotFound(Messages.COUNTRY_NOT_FOUND));
+
+
+        List<User> users = country.getUsers();
+        users.forEach(user -> user.setCountry(null));
+
+        country.setUsers(null);
 
         countryRepository.deleteById(code);
-        return true;
     }
 }
 

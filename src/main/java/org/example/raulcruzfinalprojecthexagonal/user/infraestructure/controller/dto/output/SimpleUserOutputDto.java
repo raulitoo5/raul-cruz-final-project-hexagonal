@@ -1,7 +1,10 @@
 package org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.output;
 
+import lombok.Data;
+
 import java.util.Date;
 
+@Data
 public class SimpleUserOutputDto {
     private String fullname;
     private String email;
