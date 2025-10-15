@@ -1,7 +1,10 @@
 package org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.input;
 
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.example.raulcruzfinalprojecthexagonal.utils.Messages;
 
 @Data
 @NoArgsConstructor

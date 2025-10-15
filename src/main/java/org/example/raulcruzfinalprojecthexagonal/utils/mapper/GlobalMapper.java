@@ -1,30 +1,35 @@
+package org.example.raulcruzfinalprojecthexagonal.utils.mapper;
+
 import org.example.raulcruzfinalprojecthexagonal.country.domain.Country;
 import org.example.raulcruzfinalprojecthexagonal.country.infraestructure.controller.dto.input.CreateCountryDto;
 import org.example.raulcruzfinalprojecthexagonal.country.infraestructure.controller.dto.input.UpdateCountryDto;
 import org.example.raulcruzfinalprojecthexagonal.country.infraestructure.controller.dto.output.FullCountryOutputDto;
 import org.example.raulcruzfinalprojecthexagonal.country.infraestructure.controller.dto.output.SimpleCountryOutputDto;
+import org.example.raulcruzfinalprojecthexagonal.order.domain.Order;
+import org.example.raulcruzfinalprojecthexagonal.order.infraestructure.controller.dto.input.CreateOrderDto;
+import org.example.raulcruzfinalprojecthexagonal.order.infraestructure.controller.dto.input.UpdateOrderDto;
+import org.example.raulcruzfinalprojecthexagonal.order.infraestructure.controller.dto.output.OrderOutputDto;
+import org.example.raulcruzfinalprojecthexagonal.product.domain.Product;
+import org.example.raulcruzfinalprojecthexagonal.product.infraestructure.controller.dto.input.CreateProductDto;
+import org.example.raulcruzfinalprojecthexagonal.product.infraestructure.controller.dto.input.UpdateProductDto;
+import org.example.raulcruzfinalprojecthexagonal.product.infraestructure.controller.dto.output.FullProductOutputDto;
+import org.example.raulcruzfinalprojecthexagonal.product.infraestructure.controller.dto.output.SimpleProductOutputDto;
 import org.example.raulcruzfinalprojecthexagonal.user.domain.User;
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.input.CreateUserDto;
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.input.UpdateUserDto;
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.output.FullUserOutputDto;
 import org.example.raulcruzfinalprojecthexagonal.user.infraestructure.controller.dto.output.SimpleUserOutputDto;
-import org.mapstruct.BeanMapping;
-import org.mapstruct.Mapper;
-import org.mapstruct.MappingTarget;
-import org.mapstruct.NullValuePropertyMappingStrategy;
+import org.mapstruct.*;
 
 @Mapper(componentModel="spring")
 public interface GlobalMapper {
-
     // USER
-    CreateUserDto userToCreateUserDto(User user);
-    UpdateUserDto userToUpdateUserDto(User user);
     SimpleUserOutputDto userToSimpleUserOutputDto(User user);
+
+    @Mapping(source = "country.code", target = "countryCode") // <--- ¡Añade esta línea!
     FullUserOutputDto userToFullUserOutputDto(User user);
 
     User createUserDtoToUser(CreateUserDto createUserDto);
-    User updateUserDtoToUser(UpdateUserDto updateUserDto);
-    User simpleUserOutputDtoToUser(SimpleUserOutputDto simpleUserOutputDto);
     User fullUserOutputDtoToUser(FullUserOutputDto fullUserOutputDto);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
@@ -32,25 +37,19 @@ public interface GlobalMapper {
 
     // COUNTRY
     Country createCountryDtoToCountry(CreateCountryDto createCountryDto);
-    Country simpleCountryOutputDtoToCountry(SimpleCountryOutputDto simpleCountryOutputDto);
-    Country fullCountryOutputDtoToCountry(FullCountryOutputDto fullCountryOutputDto);
-    Country updateCountryDtoToCountry(UpdateCountryDto updateCountryDto);
 
     SimpleCountryOutputDto countryToSimpleCountryOutputDto(Country country);
+
+    @Mapping(target = "users", source = "users")
     FullCountryOutputDto countryToFullCountryOutputDto(Country country);
-    UpdateCountryDto countryToUpdateCountryDto(Country country);
-    CreateCountryDto countryToCreateCountryDto(Country country);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-    void updateCountry(Country country, @MappingTarget UpdateCountryDto updateCountryDto);
+    void updateCountry(UpdateCountryDto updateCountryDto, @MappingTarget Country country);
 
     // ORDER
     Order createOrderDtoToOrder(CreateOrderDto createOrderDto);
-    Order updateOrderDtoToOrder(CreateOrderDto createOrderDto);
-    Order orderOutputDtoToOrder(OrderOutputDto orderOutputDto);
 
     CreateOrderDto orderToCreateOrderDto(Order order);
-    UpdateOrderDto orderToUpdateOrderDto(Order order);
     OrderOutputDto orderToOrderOutputDto(Order order);
 
     @BeanMapping(nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
@@ -58,12 +57,7 @@ public interface GlobalMapper {
 
     // PRODUCT
     Product createProductDtoToProduct(CreateProductDto createProductDto);
-    Product updateProductDtoToProduct(UpdateProductDto updateProductDto);
-    Product fullProductOutputDtoToProduct(FullProductOutputDto fullProductOutputDto);
-    Product simpleProductOutputDtoToProduct(SimpleProductOutputDto simpleProductOutputDto);
 
-    CreateProductDto productToCreateProductDto(Product product);
-    UpdateProductDto productToUpdateProductDto(Product product);
     FullProductOutputDto productToFullProductOutputDto(Product product);
     SimpleProductOutputDto productToSimpleProductOutputDto(Product product);
 

@@ -2,9 +2,12 @@ package org.example.raulcruzfinalprojecthexagonal.user.domain;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import org.example.raulcruzfinalprojecthexagonal.country.domain.Country;
+import org.example.raulcruzfinalprojecthexagonal.order.domain.Order;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.util.Date;
+import java.util.List;
 
 @Data
 @Entity

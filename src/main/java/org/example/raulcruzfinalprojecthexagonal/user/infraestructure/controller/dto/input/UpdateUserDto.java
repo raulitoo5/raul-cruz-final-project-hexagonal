@@ -10,7 +10,6 @@ public class UpdateUserDto {
     private String email;
     private String password;
     private boolean isActive;
-    private String code;
 }
 
 

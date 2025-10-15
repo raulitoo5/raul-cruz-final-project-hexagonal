@@ -6,12 +6,14 @@ public class Constans {
     public static final String GET_USER_BY_ID = "/{id}";
     public static final String DELETE_USER_BY_ID = "/{id}";
     public static final String UPDATE_USER_URL = "/{id}";
+    public static final String ASSIGN_COUNTRY = "/{userId}/country";
+
 
     //COUNTRY
     public static final String BASE_COUNTRY_URL = "/countries";
-    public static final String GET_COUNTRY_BY_ID = "/{id}";
-    public static final String DELETE_COUNTRY_BY_ID = "/{id}";
-    public static final String UPDATE_COUNTRY_URL = "/{id}";
+    public static final String GET_COUNTRY_BY_ID = "/{code}";
+    public static final String DELETE_COUNTRY_BY_ID = "/{code}";
+    public static final String UPDATE_COUNTRY_URL = "/{code}";
 
     // PRODUCTS
     public static final String BASE_PRODUCT_URL = "/products";
